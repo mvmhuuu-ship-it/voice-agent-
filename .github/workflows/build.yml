@@ -249,3 +249,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create v$GITHUB_RUN_NUMBER build/outputs/apk/debug/*.apk -R $GITHUB_REPOSITORY -t v$GITHUB_RUN_NUMBER -n apk
+                      String pkg = null;
+              if (said.contains("يوتيوب") || said.toLowerCase().contains("youtube")) pkg = "com.google.android.youtube";
+              if (said.contains("واتس")) pkg = "com.whatsapp";
+              if (said.contains("فيسبوك") || said.contains("فيس بوك")) pkg = "com.facebook.katana";
+              if (said.contains("انستا") || said.contains("إنستا")) pkg = "com.instagram.android";
+              if (pkg != null && !said.contains("نزل") && !said.contains("حمل")) {
+                try {
+                  startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+                    .setPackage(pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                } catch (Exception e) { say("التطبيق مش موجود"); }
+                return;
+              }
